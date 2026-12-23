@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinner order</title>
+<meta name="theme-color" content="#1e3a6e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fa;--panel:#eef1f6;--card:#fff;--line:#dfe4ec;--ink:#111827;--mute:#6b7280;--soft:#9aa3b2;--brand:#1e3a6e;--brandH:#16305d;--ok:#15803d;--bad:#b91c1c;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 60px;display:grid;gap:22px}
+header h1{margin:0;font-size:clamp(28px,5vw,38px);font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--mute)}
+.banner{background:#fff7e6;border:1px solid #f3d9a4;color:#7a4b00;border-radius:12px;padding:10px 14px;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,30px)}
+.panel.add{border:2px dashed #c9cfdb;background:#f1f3f7}
+h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.lbl{display:block;font-weight:500;margin:20px 0 8px}
+.lbl small{color:var(--mute);font-weight:400;font-size:13px}
+input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px;font-size:17px}
+#name{background:#eceff4}
+input::placeholder{color:var(--soft)}
+.items{display:grid;gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 16px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 10px;align-items:center;position:relative}
+.item span{color:var(--mute);font-size:14px}
+.item input{min-height:46px;font-size:17px}
+.item input.note{min-height:40px;font-size:15px}
+.item .rm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mute);font-size:14px;line-height:1}
+.item .rm:hover{color:var(--bad);border-color:var(--bad)}
+.addmore{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:10px 2px;margin-top:6px;color:#334155;font-weight:500}
+.addmore:hover{color:var(--brand)}
+.addmore svg{width:18px;height:18px}
+.send{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:54px;padding:0 22px;border-radius:14px;border:0;background:var(--brand);color:#fff;font-weight:600;font-size:17px}
+.send:hover:not(:disabled){background:var(--brandH)}
+.send:disabled{background:#8a9bbb;cursor:default}
+.send svg{width:20px;height:20px}
+.msg{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.4em}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{margin-right:auto}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#f8f9fb;font-weight:500;font-size:15px}
+.tool:hover{background:#fff}
+.tool[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tool svg{width:18px;height:18px}
+/* receipt */
+.receipt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 26px;font-family:var(--mono);font-size:15px;position:relative}
+.rhead{text-align:center;padding-bottom:14px;border-bottom:2px dashed var(--line);margin-bottom:14px}
+.rhead b{display:block;font-size:17px;letter-spacing:.18em}
+.rhead span{color:var(--mute);font-size:13px}
+.rl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;padding:5px 0}
+.rl b{font-weight:700}
+.rl .n{grid-column:2;color:var(--mute);font-size:13px}
+.rfoot{display:flex;justify-content:space-between;gap:10px;border-top:2px dashed var(--line);margin-top:14px;padding-top:12px;font-weight:700;font-size:14px}
+.rthanks{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.empty{color:var(--mute);font-family:Inter,sans-serif;text-align:center;padding:18px 0;margin:0}
+/* people */
+.people{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.people li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.people .who{font-weight:600}
+.people .what{grid-column:1;color:var(--mute);font-size:15px}
+.people .acts{grid-row:1/span 2;grid-column:2;display:flex;gap:6px;align-items:center}
+.mini{border:1px solid var(--line);background:#f8f9fb;border-radius:8px;min-height:34px;padding:0 10px;font-size:14px}
+.mini:hover{background:#fff}
+.mini.x:hover{color:var(--bad);border-color:var(--bad)}
+.clear{margin-top:16px;background:none;border:0;color:var(--bad);font-weight:600;padding:8px 0}
+@media(max-width:520px){.item{grid-template-columns:1fr}.item span{margin-bottom:-6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>Dinner order 🍽️</h1>
+<p>Add what you want. Everyone's order is gathered into one list for phoning in.</p>
+</header>
+
+<div class="banner" id="local" hidden>This page isn't connected to shared storage yet, so orders only save on <b>this device</b>. That's fine for passing one phone round.</div>
+
+<section class="panel add">
+<h2 id="addh">Add Your Order</h2>
+<form id="f" autocomplete="off">
+<label class="lbl" for="name">Your Name</label>
+<input type="text" id="name" maxlength="40" placeholder="e.g. Sarah">
+<span class="lbl">What do you want? <small>(up to 3 items)</small></span>
+<div class="items" id="items"></div>
+<button type="button" class="addmore" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add another item</button>
+<div><button type="submit" class="send" id="send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span id="sendt">Add to Order</span></button></div>
+<p class="msg" id="msg" role="status"></p>
+</form>
+</section>
+
+<section class="panel">
+<div class="head">
+<h2>Phone-in Summary</h2>
+<button class="tool" id="merge" aria-pressed="false" title="Count items that are spelled a little differently as the same thing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8l-6-6M12 13l6-6M4 3v4h4M20 3v4h-4"/></svg>Merge</button>
+<button class="tool" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="copyt">Copy</span></button>
+</div>
+<div class="receipt" id="receipt"></div>
+</section>
+
+<section class="panel">
+<div class="head"><h2>Who's ordered <span id="pc" style="color:var(--mute);font-weight:500"></span></h2></div>
+<ul class="people" id="people"></ul>
+<button class="clear" id="clear" hidden>Clear all orders and start again</button>
+</section>
+
+</div>
+<script>
+{
+// ===== Shared storage (Supabase). Paste your Project URL and anon / publishable key here. =====
+// Leave them blank and the page still works, saving on this device only.
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+// ===============================================================================================
+
+const MAX = 3, TABLE = "dinner_orders", LKEY = "dinner-order-local", NKEY = "dinner-order-name";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tidy = s => String(s ?? "").replace(/\s+/g, " ").trim();
+const shared = Boolean(SUPABASE_URL && SUPABASE_KEY);
+let orders = [], merge = localStorage.getItem("dinner-order-merge") === "1";
+
+// ---------- storage ----------
+const base = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/" + TABLE;
+const hdr = extra => Object.assign({ apikey: SUPABASE_KEY, "Content-Type": "application/json" }, SUPABASE_KEY.startsWith("sb_") ? {} : { Authorization: "Bearer " + SUPABASE_KEY }, extra);
+async function rest(method, query, body, prefer) {
+  const r = await fetch(base + query, { method, headers: hdr(prefer ? { Prefer: prefer } : {}), body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error("Couldn't reach the order list (" + r.status + "). Try again.");
+  return r.status === 204 ? null : r.json().catch(() => null);
+}
+const localGet = () => { try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch { return []; } };
+const localSet = a => localStorage.setItem(LKEY, JSON.stringify(a));
+const store = shared ? {
+  list: () => rest("GET", "?select=id,name,items,created_at&order=created_at.asc"),
+  save: o => rest("POST", "?on_conflict=name_key", [{ name: o.name, name_key: o.name.toLowerCase(), items: o.items }], "resolution=merge-duplicates,return=minimal"),
+  remove: id => rest("DELETE", "?id=eq." + encodeURIComponent(id)),
+  clear: () => rest("DELETE", "?id=not.is.null"),
+} : {
+  list: async () => localGet(),
+  save: async o => { const a = localGet(), i = a.findIndex(x => x.name.toLowerCase() === o.name.toLowerCase()); if (i >= 0) a[i] = { ...a[i], name: o.name, items: o.items }; else a.push({ id: Date.now().toString(36), created_at: new Date().toISOString(), ...o }); localSet(a); },
+  remove: async id => localSet(localGet().filter(x => x.id !== id)),
+  clear: async () => localSet([]),
+};
+$("local").hidden = shared;
+
+// ---------- form ----------
+function itemRow(v = {}) {
+  const n = $("items").children.length + 1;
+  const d = document.createElement("div");
+  d.className = "item";
+  d.innerHTML = `<span>Item ${n}</span><input type="text" class="what" maxlength="80" placeholder="e.g. Chicken burger with chips" value="${esc(v.item)}"><span>Notes</span><input type="text" class="note" maxlength="80" placeholder="e.g. no onions, extra sauce..." value="${esc(v.note)}">` + (n > 1 ? `<button type="button" class="rm" aria-label="Remove item ${n}">✕</button>` : "");
+  $("items").append(d);
+  syncForm();
+}
+function renumber() { [...$("items").children].forEach((d, i) => { d.querySelector("span").textContent = "Item " + (i + 1); }); }
+function readItems() { return [...$("items").children].map(d => ({ item: tidy(d.querySelector(".what").value), note: tidy(d.querySelector(".note").value) })).filter(x => x.item); }
+function syncForm() {
+  $("more").hidden = $("items").children.length >= MAX;
+  $("send").disabled = !tidy($("name").value) || !readItems().length;
+  const mine = orders.find(o => o.name.toLowerCase() === tidy($("name").value).toLowerCase());
+  $("sendt").textContent = mine ? "Update my order" : "Add to Order";
+}
+function fillForm(items) {
+  $("items").innerHTML = "";
+  (items && items.length ? items : [{}]).slice(0, MAX).forEach(itemRow);
+}
+$("more").onclick = () => { itemRow(); $("items").lastElementChild.querySelector(".what").focus(); };
+$("items").addEventListener("click", e => { if (e.target.classList.contains("rm")) { e.target.parentElement.remove(); renumber(); syncForm(); } });
+$("f").addEventListener("input", () => { $("msg").textContent = ""; syncForm(); });
+$("name").addEventListener("change", () => {
+  const mine = orders.find(o => o.name.toLowerCase() === tidy($("name").value).toLowerCase());
+  if (mine && !readItems().length) { fillForm(mine.items); $("msg").className = "msg"; $("msg").textContent = "Found your order. Change it and press Update."; }
+});
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = tidy($("name").value), items = readItems();
+  if (!name || !items.length) return;
+  $("send").disabled = true;
+  try {
+    await store.save({ name, items });
+    localStorage.setItem(NKEY, name);
+    fillForm();
+    $("msg").className = "msg ok"; $("msg").textContent = `Thanks ${name}, your order is in ✓`;
+    await load();
+  } catch (err) { $("msg").className = "msg bad"; $("msg").textContent = err.message; }
+  syncForm();
+});
+
+// ---------- summary ----------
+const key = s => {
+  let k = s.toLowerCase().replace(/\s+/g, " ").trim();
+  if (merge) k = k.replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !["and", "with", "n", "a", "the", "of"].includes(w)).map(w => w.length > 3 ? w.replace(/(es|s)$/, "") : w).join(" ");
+  return k;
+};
+function summary() {
+  const g = new Map();
+  for (const o of orders) for (const it of o.items || []) {
+    const k = key(it.item);
+    if (!g.has(k)) g.set(k, { label: it.item, n: 0, notes: [] });
+    const x = g.get(k); x.n++; if (it.note) x.notes.push(`${o.name}: ${it.note}`);
+  }
+  return [...g.values()].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }));
+}
+const stamp = () => new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+function render() {
+  const s = summary(), total = s.reduce((a, x) => a + x.n, 0);
+  $("receipt").innerHTML = s.length
+    ? `<div class="rhead"><b>DINNER ORDER</b><span>${esc(stamp())}</span></div>` +
+      s.map(x => `<div class="rl"><b>${x.n}x</b><span>${esc(x.label)}</span>${x.notes.length ? `<span class="n">(${esc(x.notes.join("; "))})</span>` : ""}</div>`).join("") +
+      `<div class="rfoot"><span>ITEMS ${total}</span><span>PEOPLE ${orders.length}</span></div><div class="rthanks">* * * enjoy your dinner * * *</div>`
+    : `<p class="empty">Nothing ordered yet. Orders appear here as people add them.</p>`;
+
+  $("pc").textContent = orders.length ? `(${orders.length})` : "";
+  $("people").innerHTML = orders.length
+    ? orders.map(o => `<li><span class="who">${esc(o.name)}</span><span class="what">${esc((o.items || []).map(i => i.item + (i.note ? ` (${i.note})` : "")).join(" · "))}</span><span class="acts"><button class="mini" data-edit="${esc(o.id)}">Edit</button><button class="mini x" data-del="${esc(o.id)}" aria-label="Remove ${esc(o.name)}'s order">✕</button></span></li>`).join("")
+    : `<li><span class="empty" style="padding:4px 0">No one yet.</span></li>`;
+  $("clear").hidden = !orders.length;
+  $("merge").setAttribute("aria-pressed", merge);
+  syncForm();
+}
+
+async function load() {
+  try { orders = (await store.list()) || []; render(); }
+  catch (err) { $("msg").className = "msg bad"; $("msg").textContent = err.message; }
+}
+
+$("merge").onclick = () => { merge = !merge; localStorage.setItem("dinner-order-merge", merge ? "1" : "0"); render(); };
+$("copy").onclick = async () => {
+  const s = summary(); if (!s.length) return;
+  const text = ["Dinner order · " + stamp(), "", ...s.map(x => `${x.n}x ${x.label}` + (x.notes.length ? `\n    (${x.notes.join("; ")})` : "")), "", `${s.reduce((a, x) => a + x.n, 0)} items · ${orders.length} people`].join("\n");
+  try { await navigator.clipboard.writeText(text); $("copyt").textContent = "Copied ✓"; }
+  catch { prompt("Copy this:", text); }
+  setTimeout(() => ($("copyt").textContent = "Copy"), 2000);
+};
+$("people").addEventListener("click", async e => {
+  const ed = e.target.dataset.edit, del = e.target.dataset.del;
+  if (ed) { const o = orders.find(x => String(x.id) === ed); $("name").value = o.name; fillForm(o.items); $("msg").className = "msg"; $("msg").textContent = `Editing ${o.name}'s order.`; $("name").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  if (del) { const o = orders.find(x => String(x.id) === del); if (!confirm(`Remove ${o.name}'s order?`)) return; try { await store.remove(del); await load(); } catch (err) { alert(err.message); } }
+});
+$("clear").onclick = async () => {
+  if (!confirm(`Clear all ${orders.length} orders and start a new one?`)) return;
+  try { await store.clear(); await load(); } catch (err) { alert(err.message); }
+};
+
+$("name").value = localStorage.getItem(NKEY) || "";
+fillForm();
+load();
+if (shared) setInterval(() => { if (!document.hidden) load(); }, 5000);
+window.addEventListener("storage", e => { if (e.key === LKEY) load(); });
+}
+</script>
+</body>
+</html>
