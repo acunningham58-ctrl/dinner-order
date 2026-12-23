@@ -217,7 +217,7 @@ header h1 .tree{display:inline-block;transform-origin:bottom center;animation:sw
 <form id="f" autocomplete="off">
 <label class="lbl" for="name">Your Name</label>
 <input type="text" id="name" maxlength="40" placeholder="e.g. Sarah">
-<span class="lbl">What do you want? <small>(up to 3 items)</small></span>
+<span class="lbl">What do you want? <small>(as many as you like)</small></span>
 <button type="button" class="menubtn" id="openmenu">📖 Pick from the menu</button>
 <div class="items" id="items"></div>
 <button type="button" class="addmore" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add another item</button>
@@ -260,7 +260,7 @@ const SUPABASE_URL = "https://dcrhsiffxwylvlefkrrg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oxPpjV4BY8QOFNloCOgixw_HQUJZuYX";
 // ===============================================================================================
 
-const MAX = 3, TABLE = "dinner_orders", LKEY = "dinner-order-local", NKEY = "dinner-order-name";
+const MAX = 30, TABLE = "dinner_orders", LKEY = "dinner-order-local", NKEY = "dinner-order-name";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tidy = s => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -415,23 +415,27 @@ const isHot = d => /chilli|szechuan|spicy|kung po|curry|black pepper/i.test(d[0]
 const ALL = MENU.flatMap(([s, , ds]) => ds.map(d => ({ s, d })));
 const inOrder = () => readItems().map(x => x.item.toLowerCase());
 function dishHTML(s, d) {
-  const added = inOrder().includes(d[0].toLowerCase());
+  const added = inOrder().filter(x => x === d[0].toLowerCase()).length;
   const tags = (isHot(d) ? `<span class="tg" title="Spicy">🌶️</span>` : "") + (VEG.has(s) ? `<span class="tg" title="Vegetarian">🌱</span>` : "");
-  return `<button type="button" class="dish${added ? " added" : ""}" data-dish="${esc(d[0])}"><span class="th">${EMO[s] || "🍽️"}</span><b>${esc(d[0])}${tags}</b>${d[1] ? `<span class="d">${esc(d[1])}</span>` : ""}<span class="p">£${d[2]}</span><i class="plus" aria-hidden="true">${added ? "✓" : "+"}</i></button>`;
+  return `<button type="button" class="dish${added ? " added" : ""}" data-dish="${esc(d[0])}"><span class="th">${EMO[s] || "🍽️"}</span><b>${esc(d[0])}${tags}</b>${d[1] ? `<span class="d">${esc(d[1])}</span>` : ""}<span class="p">£${d[2]}</span><i class="plus" aria-hidden="true">${added ? "×" + added : "+"}</i></button>`;
 }
 function favourites() {
   const n = new Map();
   for (const o of orders) for (const it of o.items || []) { const k = it.item.toLowerCase(); n.set(k, (n.get(k) || 0) + 1); }
   return ALL.filter(x => n.get(x.d[0].toLowerCase())).map(x => ({ ...x, n: n.get(x.d[0].toLowerCase()) })).sort((a, b) => b.n - a.n).slice(0, 8);
 }
+// search: "&" = "and", chips = fries, ignore little words and plurals
+const SYN = { chips: "fries", chip: "fries", prawns: "prawn", ribs: "rib", wings: "wing", omelet: "omelette", omlette: "omelette", szechwan: "szechuan", sichuan: "szechuan", gung: "kung", pao: "po", curried: "curry", veg: "vegetable", veggie: "vegetable", vegetables: "vegetable", sweetcorn: "sweetcorn" };
+const SKIP = new Set(["and", "with", "in", "the", "a", "of", "n"]);
+const sNorm = s => String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).map(w => SYN[w] || w).join(" ");
 function drawMenu() {
-  const q = tidy($("msearch").value).toLowerCase(), words = q.split(" ").filter(Boolean);
+  const q = tidy($("msearch").value).toLowerCase(), words = sNorm(q).split(" ").filter(w => w && !SKIP.has(w));
   let html = "";
   const fav = q ? [] : favourites();
   if (fav.length) html += `<h3 class="msec" id="m-favs">🔥 Crowd favourites<small>What your group has ordered most</small></h3><div class="favs">` +
     fav.map(x => `<button type="button" class="fav" data-dish="${esc(x.d[0])}"><span class="th">${EMO[x.s]}</span><b>${esc(x.d[0])}</b><span>${x.n} ordered</span></button>`).join("") + `</div>`;
   for (const [s, note, dishes] of MENU) {
-    const hit = dishes.filter(d => words.every(w => (d[0] + " " + d[1] + " " + s).toLowerCase().includes(w)));
+    const hit = dishes.filter(d => { const hay = sNorm(d[0] + " " + d[1] + " " + s); return words.every(w => hay.includes(w)); });
     if (!hit.length) continue;
     html += `<h3 class="msec" id="${sid(s)}">${EMO[s] || ""} ${esc(s)}<span class="cnt">${hit.length}</span>${note ? `<small>${esc(note)}</small>` : ""}</h3>` + hit.map(d => dishHTML(s, d)).join("");
   }
@@ -442,7 +446,7 @@ function drawMenu() {
 }
 function basket(msg) {
   const n = readItems().length;
-  $("mcount").textContent = msg || (n ? `🛒 ${n} of ${MAX} item${n > 1 ? "s" : ""} in your order` : `🛒 Tap + to add up to ${MAX} items`);
+  $("mcount").textContent = msg || (n ? `🛒 ${n} item${n > 1 ? "s" : ""} in your order` : `🛒 Tap + to add dishes`);
   $("mcount").parentElement.classList.toggle("full", n >= MAX && !msg);
 }
 let spy;
@@ -474,14 +478,9 @@ $("mlist").addEventListener("click", e => {
   const b = e.target.closest("[data-dish]"); if (!b) return;
   const name = b.dataset.dish;
   const rows = [...$("items").children];
-  const existing = rows.find(d => tidy(d.querySelector(".what").value).toLowerCase() === name.toLowerCase());
-  if (existing) { // tap again to take it out
-    if (rows.length > 1) existing.remove(); else { existing.querySelector(".what").value = ""; existing.querySelector(".note").value = ""; }
-    renumber(); syncForm(); drawMenuKeepScroll(); basket(`Removed ${name}`); return;
-  }
   let row = rows.find(d => !tidy(d.querySelector(".what").value));
   if (!row && rows.length < MAX) { itemRow(); row = $("items").lastElementChild; }
-  if (!row) { basket(`You've got ${MAX} items. Tap one with ✓ to swap it out.`); return; }
+  if (!row) { basket(`That's ${MAX} items, the most one person can add.`); return; }
   row.querySelector(".what").value = name;
   const choice = / or /i.test(name + " " + (ALL.find(x => x.d[0] === name)?.d[1] || ""));
   row.querySelector(".note").placeholder = choice ? "Say which one, e.g. chicken" : "e.g. no onions, extra sauce...";
