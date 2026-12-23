@@ -71,6 +71,67 @@ input::placeholder{color:var(--soft)}
 .mini.x:hover{color:var(--bad);border-color:var(--bad)}
 .clear{margin-top:16px;background:none;border:0;color:var(--bad);font-weight:600;padding:8px 0}
 @media(max-width:520px){.item{grid-template-columns:1fr}.item span{margin-bottom:-6px}}
+.venue{margin-top:8px!important;font-size:15px;color:#334155!important}
+.venue a{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
+.menubtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-bottom:12px;border-radius:12px;border:2px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:16px}
+.menubtn:hover{background:#eef3ff}
+/* menu dialog */
+dialog#menu{width:min(640px,100vw);max-width:100vw;height:min(88vh,900px);max-height:100dvh;padding:0;border:0;border-radius:18px;box-shadow:0 20px 60px #0004;display:none;flex-direction:column;overflow:hidden}
+dialog#menu[open]{display:flex}
+dialog#menu::backdrop{background:#0f172a99}
+@media(max-width:600px){dialog#menu{width:100vw;height:100dvh;border-radius:0}}
+.mtop{padding:16px 16px 10px;border-bottom:1px solid var(--line);background:#fff;display:grid;gap:10px}
+.mbar{display:flex;align-items:center;gap:10px}.mbar h2{margin-right:auto;font-size:19px}
+.mclose{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#f8f9fb;font-size:16px}
+#msearch{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:16px;background:#f8f9fb}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:none;border:1px solid var(--line);background:#f8f9fb;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.chips button:hover{background:#fff;border-color:var(--brand)}
+.mlist{flex:1;overflow-y:auto;padding:4px 16px 16px;background:#fbfbfd}
+.msec{margin:18px 0 6px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b91c1c;scroll-margin-top:8px}
+.msec small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--mute);font-size:12px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}
+.dish:hover{border-color:var(--brand);background:#f5f8ff}
+.dish b{font-weight:600}
+.dish span{grid-column:1;color:var(--mute);font-size:13px}
+.dish i{grid-row:1;grid-column:2;font-style:normal;color:var(--mute);font-size:14px}
+.mfoot{margin:0;padding:8px 16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);background:#fff}
+.mnone{color:var(--mute);text-align:center;padding:30px 0}
+/* delivery-app polish */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:26px clamp(18px,4vw,32px);color:#fff;background:linear-gradient(120deg,#7f1d1d 0%,#b91c1c 45%,#d97706 100%);box-shadow:0 12px 30px #b91c1c33;display:grid;gap:18px}
+.hbg{position:absolute;right:-10px;top:-24px;font-size:150px;opacity:.16;transform:rotate(-12deg);pointer-events:none}
+.hk{font-size:13px;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.hero h2{font-size:clamp(34px,7vw,48px);font-weight:800;letter-spacing:-.02em;margin:2px 0 10px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hchips span{background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.hacts{display:flex;flex-wrap:wrap;gap:10px}
+.hcall,.hmenu{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.hcall{background:#fff;color:#7f1d1d}
+.hmenu{background:#0000;border:2px solid #fff;color:#fff}
+.hmenu:hover{background:#ffffff1f}
+.mtop{position:relative;z-index:2}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dish{grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px;border-radius:14px;transition:transform .1s,box-shadow .15s}
+.dish:hover{box-shadow:0 4px 14px #0f172a14}
+.dish:active{transform:scale(.98)}
+.dish .th{grid-row:1/span 3;grid-column:1;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#fff1e6,#fde2e2)}
+.dish b{grid-column:2}
+.dish .d{grid-column:2;color:var(--mute);font-size:13px;line-height:1.35}
+.dish .p{grid-column:2;color:var(--ink);font-size:14px;font-weight:600}
+.dish .tg{font-size:12px;margin-left:4px}
+.dish .plus{grid-row:1/span 3;grid-column:3;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;font-style:normal;transition:background .15s}
+.dish.added .plus{background:var(--ok)}
+.msec .cnt{color:var(--soft);font-weight:600;margin-left:6px}
+.favs{display:flex;gap:10px;overflow-x:auto;padding:6px 0 4px}
+.fav{flex:none;width:150px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px}
+.fav:hover{border-color:var(--brand)}
+.fav .th{display:grid;place-items:center;height:60px;border-radius:10px;font-size:30px;background:linear-gradient(135deg,#fff1e6,#fde2e2);margin-bottom:8px}
+.fav b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.fav span{font-size:12px;color:var(--ok);font-weight:600}
+.mbasket{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--ink);color:#fff;font-weight:700}
+.mbasket button{min-height:42px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:800}
+.mbasket.full{background:var(--ok)}
+.menubtn{border-style:dashed}
 /* ---- festive ---- */
 body{background:radial-gradient(1200px 400px at 50% -120px,#fdecec 0,transparent 70%),var(--bg);padding-top:34px;padding-bottom:96px}
 .lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;pointer-events:none}
@@ -137,6 +198,17 @@ header h1 .tree{display:inline-block;transform-origin:bottom center;animation:sw
 <h1>Dinner order <span class="tree">🎄</span></h1>
 <p>Add what you want. Everyone's order is gathered into one list for phoning in.</p>
 </header>
+<section class="hero">
+<div class="hbg" aria-hidden="true">🥢</div>
+<div class="htxt">
+<span class="hk">Tonight we're ordering from</span>
+<h2>4 Seasons</h2>
+<div class="hchips"><span>🥡 Chinese &amp; Thai</span><span>📍 31 Bothwell Rd, Hamilton</span><span id="hours">🕛 Opens 12 noon</span></div>
+</div>
+<div class="hacts"><a class="hcall" href="tel:01698458630">📞 Call 01698 458630</a><button type="button" class="hmenu" id="openmenu2">📖 See the menu</button></div>
+</section>
+<header hidden>
+</header>
 
 <div class="banner" id="local" hidden>This page isn't connected to shared storage yet, so orders only save on <b>this device</b>. That's fine for passing one phone round.</div>
 
@@ -146,6 +218,7 @@ header h1 .tree{display:inline-block;transform-origin:bottom center;animation:sw
 <label class="lbl" for="name">Your Name</label>
 <input type="text" id="name" maxlength="40" placeholder="e.g. Sarah">
 <span class="lbl">What do you want? <small>(up to 3 items)</small></span>
+<button type="button" class="menubtn" id="openmenu">📖 Pick from the menu</button>
 <div class="items" id="items"></div>
 <button type="button" class="addmore" id="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add another item</button>
 <div><button type="submit" class="send" id="send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span id="sendt">Add to Order</span></button></div>
@@ -169,6 +242,16 @@ header h1 .tree{display:inline-block;transform-origin:bottom center;animation:sw
 </section>
 
 </div>
+<dialog id="menu" aria-labelledby="menuh">
+<div class="mtop">
+<div class="mbar"><h2 id="menuh">4 Seasons · A la Carte</h2><button type="button" class="mclose" id="closemenu" aria-label="Close menu">✕</button></div>
+<input type="search" id="msearch" placeholder="Search e.g. salt chilli, satay, rice" autocomplete="off">
+<div class="chips" id="chips"></div>
+</div>
+<div class="mlist" id="mlist"></div>
+<div class="mbasket"><span id="mcount">🛒 0 of 3 items</span><button type="button" id="mdone">Done</button></div>
+<p class="mfoot">Prices are from the restaurant's website and may change. Ask them about allergens.</p>
+</dialog>
 <script>
 {
 // ===== Shared storage (Supabase). Paste your Project URL and anon / publishable key here. =====
@@ -308,6 +391,105 @@ $("clear").onclick = async () => {
   try { await store.clear(); await load(); } catch (err) { alert(err.message); }
 };
 
+// ---------- menu: 4 Seasons, Hamilton, A la Carte (from their website, 23 Dec 2026) ----------
+const MENU = [
+ ["Dim Sum", "Please allow 20 mins to prepare.", [["Dim Sum Platter", "Assorted steamed mixed dumplings in a bamboo basket", "7.50"], ["Siu Mai", "Steamed pork and prawn dumplings", "5.95"], ["Har Kau", "Steamed prawn dumplings", "5.95"], ["Au Yuk", "Steamed mashed beef ball dumplings", "5.95"]]],
+ ["Soup", "", [["Hot & Sour Soup", "", "4.50"], ["Wun Tun Soup", "", "4.50"], ["Spicy Chicken Noodle Soup", "", "4.30"], ["Chicken Sweetcorn Soup", "", "4.30"], ["Chicken Mushroom Soup", "", "4.30"], ["Chicken Noodle Soup", "", "4.30"]]],
+ ["Appetisers", "", [["Pim Poon Platter (per person)", "Selection of mixed appetisers", "7.50"], ["1/4 Aromatic Crispy Duck", "Pancakes, cucumber, spring onions and hoi sin sauce", "14.90"], ["Steamed Fresh Scallop", "Ginger, spring onions and soya sauce", "7.90"], ["Satay King Prawn", "", "6.50"], ["Satay Chicken or Beef", "", "5.90"], ["Salt & Chilli King Prawns", "Quick fried", "6.50"], ["Salt & Chilli Squid", "Quick fried", "5.90"], ["Salt & Chilli Chicken (starter)", "Quick fried", "5.90"], ["Salt & Chilli Spare Ribs", "Quick fried", "6.50"], ["Fresh Mussels", "Garlic and black bean sauce", "6.30"], ["Sang Choi Bau (Yuk Shun)", "Chopped chicken or king prawn with mixed veg, wrapped in iceberg lettuce", "7.50"], ["Prawn Cocktail", "", "5.50"], ["Chicken Samosas", "", "5.50"], ["Prawn on Toast with Sesame Seeds", "", "5.50"], ["Deep Fried Wun Tun", "", "5.50"], ["Salt & Chilli Chicken Wings", "", "5.50"], ["Honey Chicken Wings", "", "5.50"], ["Spare Ribs with Peking Sauce", "", "5.50"], ["Thai Spicy Ribs", "", "6.50"], ["Garlic Mushrooms", "", "5.00"], ["Crispy Seaweed", "", "5.00"], ["Crispy Pancake Rolls", "", "5.00"], ["Mini Vegetable Spring Rolls", "", "5.00"], ["Fresh Melon", "", "4.50"]]],
+ ["Duck", "", [["1/2 Aromatic Duck", "Pancakes, fresh vegetables and hoi sin sauce", "21.90"], ["1/4 Aromatic Duck", "Pancakes, fresh vegetables and hoi sin sauce", "14.90"], ["Duck with Green Pepper & Black Bean Sauce", "On a sizzling hot iron plate", "15.60"], ["Sliced Duck with Ginger & Spring Onion", "On a sizzling hot iron plate", "15.60"], ["Roast Duck with Plum or Lemon or Orange Sauce", "", "14.50"], ["Roast Duck with Chinese Mushrooms", "", "14.50"]]],
+ ["Chicken & Beef", "", [["Chicken Breast in Black Pepper Sauce", "Grilled, on a sizzling plate", "14.90"], ["Fillet of Beef with Black Pepper or Mandarin Sauce", "On a sizzling plate", "18.50"], ["Chicken or Beef with Green Pepper & Black Bean Sauce", "On a sizzling plate", "14.90"], ["Chicken or Beef with Ginger & Spring Onion", "On a sizzling plate", "14.90"], ["Chicken or Beef in Mandarin Sauce", "On a sizzling plate", "14.90"], ["Kung Po Chicken or Beef", "", "14.90"], ["Siam Chicken or Beef", "Garlic and mixed veg in a sweet and chilli sauce", "13.80"], ["Szechuan Chicken or Beef", "", "13.80"], ["Crispy Shredded Chilli Chicken or Beef", "", "13.80"], ["Salt & Chilli Chicken", "Main", "13.80"], ["Grilled Chicken with Orange or Lemon Sauce", "", "13.80"], ["Grilled Chicken with Mushroom, Cheese & Cream Sauce", "", "13.80"], ["Sweet & Sour Chicken (Batter or Hong Kong)", "", "13.80"], ["Chicken or Beef Fried Rice or Chow Mein", "", "14.90"], ["Chicken or Beef with Mushrooms", "", "13.60"], ["Chicken or Beef with Broccoli", "", "13.60"]]],
+ ["Seafood", "Scallops available for £4.50 extra.", [["Dover Sole (seasonal price)", "Steamed with ginger and spring onion in soya sauce", "19.50"], ["Steamed Fresh Seabass", "In black bean sauce, or with ginger and spring onion in soya sauce", "19.50"], ["Seafood Combination", "Wok fried king prawn, squid, scallops and mussels with mixed veg", "16.90"], ["Seafood Satay in Clay Pot", "King prawns, squid, scallops and mussels with mixed veg in satay sauce", "17.90"], ["Scallops with Ginger & Spring Onion", "On a sizzling plate", "17.90"], ["Scallops with Black Bean Sauce", "On a sizzling plate", "17.90"], ["Scallops with Fresh Vegetables in Oyster Sauce", "", "17.90"], ["King Prawn or Squid with Ginger & Spring Onion", "Stir fried, on a sizzling plate", "17.90"], ["King Prawn with Mandarin Sauce", "On a sizzling plate", "16.90"], ["King Prawn or Squid with Green Peppers & Black Bean Sauce", "On a sizzling plate", "16.90"], ["King Prawn with Garlic Sauce", "Quick fried, on a sizzling plate", "16.90"], ["Kung Po King Prawn", "", "16.50"], ["Szechuan King Prawn", "Garlic and mixed veg in a spicy sauce", "15.90"], ["Siam King Prawn", "Mixed veg in sweet chilli sauce", "15.90"], ["Salt & Chilli King Prawn", "Main", "15.90"], ["King Prawn with Seasonal Veg in Oyster Sauce", "", "16.50"], ["Spicy King Prawn", "Sweet ginger and pineapple in a spicy sauce", "15.90"], ["King Prawn with Mushroom in Cheese & Cream Sauce", "Grilled", "15.90"], ["King Prawn Curry", "", "15.90"], ["King Prawn with Fresh Broccoli", "", "15.90"], ["House Special Curry", "", "15.90"]]],
+ ["Satay", "All on a sizzling plate with mushrooms, peppers and onions.", [["Mixed Satay", "", "15.90"], ["King Prawn Satay", "", "15.90"], ["Chicken Satay", "", "15.90"], ["Beef Satay", "", "15.90"]]],
+ ["Thai", "", [["Thai Crispy Shredded Chicken or Beef", "With sweet chilli sauce", "13.90"], ["Thai Spicy Noodles with Chicken or Beef", "", "16.10"], ["Thai Spicy Noodles with King Prawn", "", "16.90"], ["Thai Spicy Noodles with Mixed Vegetables", "", "14.90"], ["Pattaya Chicken or Beef", "In sweet and chilli sauce", "13.90"], ["Pattaya King Prawn or Duck", "In sweet and chilli sauce", "15.60"], ["Thai Red Curry Chicken or Beef", "", "13.90"], ["Thai Red Curry King Prawn or Duck", "", "15.60"], ["Thai Red Mixed Meat Curry", "", "15.60"]]],
+ ["Vegetables", "", [["Crispy Seaweed", "", "5.00"], ["Garlic Mushrooms", "", "5.00"], ["Vegetable Pancake Rolls", "", "5.00"], ["Mixed Vegetable & Noodle Soup", "", "4.50"], ["Hot & Sour Mixed Vegetable Soup", "", "4.50"], ["Mini Vegetable Spring Rolls", "", "5.00"]]],
+ ["Vegetarian Mains", "", [["Mixed Vegetable Chow Mein or Fried Rice", "", "13.90"], ["Kung Po Mixed Vegetables", "", "11.90"], ["Mixed Vegetables Szechuan Style", "", "11.50"], ["Mixed Vegetables with Satay Sauce", "", "11.50"], ["Mixed Vegetables with Cashew Nuts", "", "11.90"], ["Mixed Vegetables in Mandarin Sauce", "", "11.50"], ["Mixed Vegetable Curry", "", "11.50"], ["Thai Red Curry with Mixed Vegetables", "", "11.50"]]],
+ ["European", "Served with French fries and veg.", [["Grilled Fillet Steak", "", "28.50"], ["Chicken Maryland", "", "17.90"], ["Omelette", "Chicken, ham, prawn or mushroom", "13.90"]]],
+ ["Sides", "", [["Fried Rice", "", "3.40"], ["Boiled Rice", "", "3.40"], ["Stir Fried Soft Noodles", "", "3.80"], ["Singapore Noodles", "Stir fried", "6.90"], ["Onion Rings", "Deep fried", "3.90"], ["French Fries", "", "3.30"], ["Pak Choi", "", "8.00"], ["Salt & Chilli Fries", "", "3.80"], ["Salt & Chilli Chicken Balls (5)", "", "9.00"], ["Broccoli in Garlic Sauce", "Stir fried", "6.00"], ["Stir Fried Mushrooms", "", "5.50"]]],
+ ["Desserts", "", [["Knickerbocker Glory", "", "6.60"], ["Sorbet Combination", "", "5.80"], ["Banana Fritter", "", "4.50"], ["Apple Fritter", "", "4.50"], ["Pineapple Fritter", "", "4.50"], ["Lychees", "", "4.50"], ["Ice Cream", "", "4.00"], ["Cheesecake", "", "5.00"], ["Gateaux", "", "4.80"], ["Fruit Salad with Ice Cream", "", "4.70"]]],
+ ["Drinks", "", [["Liqueur Coffee", "", "5.00"], ["Cappuccino", "", "3.20"], ["Latte", "", "3.20"], ["Coffee", "", "2.90"], ["Espresso", "", "2.60"], ["Tea", "", "2.50"], ["Chinese Tea", "", "2.50"], ["Hot Chocolate", "", "2.90"]]],
+];
+const sid = s => "m-" + s.toLowerCase().replace(/[^a-z]+/g, "-");
+const EMO = { "Dim Sum": "🥟", Soup: "🍜", Appetisers: "🥢", Duck: "🦆", "Chicken & Beef": "🍗", Seafood: "🦐", Satay: "🍢", Thai: "🍛", Vegetables: "🥦", "Vegetarian Mains": "🥬", European: "🥩", Sides: "🍚", Desserts: "🍨", Drinks: "☕" };
+const VEG = new Set(["Vegetables", "Vegetarian Mains"]);
+const isHot = d => /chilli|szechuan|spicy|kung po|curry|black pepper/i.test(d[0] + " " + d[1]);
+const ALL = MENU.flatMap(([s, , ds]) => ds.map(d => ({ s, d })));
+const inOrder = () => readItems().map(x => x.item.toLowerCase());
+function dishHTML(s, d) {
+  const added = inOrder().includes(d[0].toLowerCase());
+  const tags = (isHot(d) ? `<span class="tg" title="Spicy">🌶️</span>` : "") + (VEG.has(s) ? `<span class="tg" title="Vegetarian">🌱</span>` : "");
+  return `<button type="button" class="dish${added ? " added" : ""}" data-dish="${esc(d[0])}"><span class="th">${EMO[s] || "🍽️"}</span><b>${esc(d[0])}${tags}</b>${d[1] ? `<span class="d">${esc(d[1])}</span>` : ""}<span class="p">£${d[2]}</span><i class="plus" aria-hidden="true">${added ? "✓" : "+"}</i></button>`;
+}
+function favourites() {
+  const n = new Map();
+  for (const o of orders) for (const it of o.items || []) { const k = it.item.toLowerCase(); n.set(k, (n.get(k) || 0) + 1); }
+  return ALL.filter(x => n.get(x.d[0].toLowerCase())).map(x => ({ ...x, n: n.get(x.d[0].toLowerCase()) })).sort((a, b) => b.n - a.n).slice(0, 8);
+}
+function drawMenu() {
+  const q = tidy($("msearch").value).toLowerCase(), words = q.split(" ").filter(Boolean);
+  let html = "";
+  const fav = q ? [] : favourites();
+  if (fav.length) html += `<h3 class="msec" id="m-favs">🔥 Crowd favourites<small>What your group has ordered most</small></h3><div class="favs">` +
+    fav.map(x => `<button type="button" class="fav" data-dish="${esc(x.d[0])}"><span class="th">${EMO[x.s]}</span><b>${esc(x.d[0])}</b><span>${x.n} ordered</span></button>`).join("") + `</div>`;
+  for (const [s, note, dishes] of MENU) {
+    const hit = dishes.filter(d => words.every(w => (d[0] + " " + d[1] + " " + s).toLowerCase().includes(w)));
+    if (!hit.length) continue;
+    html += `<h3 class="msec" id="${sid(s)}">${EMO[s] || ""} ${esc(s)}<span class="cnt">${hit.length}</span>${note ? `<small>${esc(note)}</small>` : ""}</h3>` + hit.map(d => dishHTML(s, d)).join("");
+  }
+  $("mlist").innerHTML = html || `<p class="mnone">Nothing matches "${esc(q)}". You can still type it in yourself.</p>`;
+  $("chips").hidden = Boolean(q);
+  $("chips").innerHTML = (fav.length ? `<button type="button" data-go="m-favs">🔥 Favourites</button>` : "") + MENU.map(([s]) => `<button type="button" data-go="${sid(s)}">${EMO[s]} ${esc(s)}</button>`).join("");
+  basket(); watchSections();
+}
+function basket(msg) {
+  const n = readItems().length;
+  $("mcount").textContent = msg || (n ? `🛒 ${n} of ${MAX} item${n > 1 ? "s" : ""} in your order` : `🛒 Tap + to add up to ${MAX} items`);
+  $("mcount").parentElement.classList.toggle("full", n >= MAX && !msg);
+}
+let spy;
+function watchSections() {
+  spy?.disconnect();
+  spy = new IntersectionObserver(es => {
+    const top = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!top) return;
+    $("chips").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.go === top.target.id));
+    $("chips").querySelector(".on")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, { root: $("mlist"), rootMargin: "0px 0px -75% 0px" });
+  $("mlist").querySelectorAll(".msec").forEach(h => spy.observe(h));
+}
+const openMenu = () => { $("msearch").value = ""; drawMenu(); $("menu").showModal(); $("mlist").scrollTop = 0; };
+$("openmenu").onclick = openMenu;
+$("openmenu2").onclick = () => { $("f").scrollIntoView({ behavior: "smooth", block: "start" }); openMenu(); };
+const closeMenu = () => {
+  $("menu").close();
+  const n = readItems().length;
+  if (n) { $("msg").className = "msg ok"; $("msg").textContent = `${n} item${n > 1 ? "s" : ""} added. Add any notes, then press the button below.`; }
+  $(tidy($("name").value) ? "send" : "name").scrollIntoView({ behavior: "smooth", block: "center" });
+};
+$("closemenu").onclick = closeMenu;
+$("mdone").onclick = closeMenu;
+$("menu").addEventListener("click", e => { if (e.target === $("menu")) closeMenu(); });
+$("msearch").addEventListener("input", drawMenu);
+$("chips").addEventListener("click", e => { const g = e.target.closest("button")?.dataset.go; if (g) document.getElementById(g)?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("mlist").addEventListener("click", e => {
+  const b = e.target.closest("[data-dish]"); if (!b) return;
+  const name = b.dataset.dish;
+  const rows = [...$("items").children];
+  const existing = rows.find(d => tidy(d.querySelector(".what").value).toLowerCase() === name.toLowerCase());
+  if (existing) { // tap again to take it out
+    if (rows.length > 1) existing.remove(); else { existing.querySelector(".what").value = ""; existing.querySelector(".note").value = ""; }
+    renumber(); syncForm(); drawMenuKeepScroll(); basket(`Removed ${name}`); return;
+  }
+  let row = rows.find(d => !tidy(d.querySelector(".what").value));
+  if (!row && rows.length < MAX) { itemRow(); row = $("items").lastElementChild; }
+  if (!row) { basket(`You've got ${MAX} items. Tap one with ✓ to swap it out.`); return; }
+  row.querySelector(".what").value = name;
+  const choice = / or /i.test(name + " " + (ALL.find(x => x.d[0] === name)?.d[1] || ""));
+  row.querySelector(".note").placeholder = choice ? "Say which one, e.g. chicken" : "e.g. no onions, extra sauce...";
+  syncForm(); drawMenuKeepScroll();
+  basket(choice ? `Added ✓ Say which option in the notes` : undefined);
+});
+function drawMenuKeepScroll() { const y = $("mlist").scrollTop; drawMenu(); $("mlist").scrollTop = y; }
+const today = new Date().getDay(); $("hours").textContent = `🕛 Open today 12 noon – ${today === 5 || today === 6 ? "10pm" : "9:30pm"}`;
 // fairy lights: a drooping wire with a bulb in each dip
 function drawLights() {
   const w = window.innerWidth, gap = 46, n = Math.ceil(w / gap) + 1, cols = ["#ff3b3b", "#ffd23f", "#2fd36b", "#3fa9ff", "#ff7ad9"];
