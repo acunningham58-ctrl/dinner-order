@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dinner order</title>
-<meta name="theme-color" content="#a4282f">
+<meta name="theme-color" content="#f5ecdc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dinner order">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -170,6 +175,24 @@ dialog#menu::backdrop{background:#2b2019a6}
 @keyframes gallop{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #receipt-wrap{filter:drop-shadow(0 6px 10px #6b4a2a2e)}
+/* iPhone */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{-webkit-tap-highlight-color:transparent;padding-top:calc(40px + env(safe-area-inset-top));padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.lights{top:env(safe-area-inset-top)}
+.sleigh{bottom:calc(10px + env(safe-area-inset-bottom))}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+input[type=text],input[type=search],.item input.note{font-size:16px}
+.mini{min-height:40px;min-width:40px}
+.mbasket{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.mfoot{display:none}
+.mtop{padding-top:calc(30px + env(safe-area-inset-top))}
+@media(max-width:600px){dialog#menu{height:100dvh;max-height:none;margin:0;inset:0}}
+.flake{position:absolute}
+.favs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.favs::-webkit-scrollbar{display:none}
+.mfoot2{font-size:13px;color:var(--mute);text-align:center;margin:18px 0 6px}
+button,a,.dish{touch-action:manipulation}
 @media(max-width:520px){.sleigh{transform-origin:left bottom}.sleigh svg{width:150px;height:52px}}
 @media(prefers-reduced-motion:reduce){.bulb,.sleigh,.sleigh svg,.leg,.tree{animation:none}.flake{display:none}.bulb{opacity:1}.sleigh{left:auto;right:12px}}
 </style>
@@ -452,7 +475,7 @@ function drawMenu() {
     if (!hit.length) continue;
     html += `<h3 class="msec" id="${sid(s)}">${EMO[s] || ""} ${esc(s)}<span class="cnt">${hit.length}</span>${note ? `<small>${esc(note)}</small>` : ""}</h3>` + hit.map(d => dishHTML(s, d)).join("");
   }
-  $("mlist").innerHTML = html || `<p class="mnone">Nothing matches "${esc(q)}". You can still type it in yourself.</p>`;
+  $("mlist").innerHTML = (html || `<p class="mnone">Nothing matches "${esc(q)}". You can still type it in yourself.</p>`) + `<p class="mfoot2">Prices are from their website and might have changed. Ask them about allergies.</p>`;
   $("chips").hidden = Boolean(q);
   $("chips").innerHTML = (fav.length ? `<button type="button" data-go="m-favs">🔥 Favourites</button>` : "") + MENU.map(([s]) => `<button type="button" data-go="${sid(s)}">${EMO[s]} ${esc(s)}</button>`).join("");
   basket(); watchSections();
