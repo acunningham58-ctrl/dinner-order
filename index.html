@@ -190,6 +190,25 @@ input[type=text],input[type=search],.item input.note{font-size:16px}
 .mtop{padding-top:calc(30px + env(safe-area-inset-top))}
 @media(max-width:600px){dialog#menu{height:100dvh;max-height:none;margin:0;inset:0}}
 .flake{position:absolute}
+/* money */
+.rtotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--ink);font-weight:700;font-size:18px}
+.rtotal b{font-size:22px}
+.rsmall{color:var(--mute);font-size:13px;margin-top:4px}
+.rsplit{display:flex;justify-content:space-between;margin-top:8px;padding:8px 10px;background:#25503e12;border-radius:6px;color:var(--green);font-weight:700}
+.pay{display:grid;gap:12px;margin:-4px 0 18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:44px;border:0;border-radius:999px;background:transparent;font-weight:800;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:0 2px 6px #25503e40}
+.waysbox{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;color:var(--mute)}
+.waysbox b{font-family:var(--serif);font-size:28px;color:var(--ink);min-width:1.4em;text-align:center}
+.step{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;font-weight:800;line-height:1;color:var(--green)}
+.step:hover{border-color:var(--gold)}
+.paysum{margin:0;text-align:center;font-size:17px}
+.paysum b{font-family:var(--serif);font-size:26px;color:var(--red)}
+.paysum span{color:var(--mute);font-size:14px}
+.people .who{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.owe{font-family:var(--serif);font-weight:700;color:var(--red);font-size:18px;white-space:nowrap}
+.owe.even{color:var(--green)}
 .favs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.favs::-webkit-scrollbar{display:none}
 .mfoot2{font-size:13px;color:var(--mute);text-align:center;margin:18px 0 6px}
 button,a,.dish{touch-action:manipulation}
@@ -270,7 +289,12 @@ button,a,.dish{touch-action:manipulation}
 </section>
 
 <section class="card">
-<div class="head"><div><h2>Who's in <span id="pc" style="color:var(--soft);font-weight:500"></span></h2></div></div>
+<div class="head"><div><h2>Who's in <span id="pc" style="color:var(--soft);font-weight:500"></span></h2><span class="hand">and who owes what</span></div></div>
+<div class="pay">
+<div class="seg" role="group" aria-label="How are you paying?"><button type="button" id="mode-item" aria-pressed="true">🧾 Pay for yours</button><button type="button" id="mode-even" aria-pressed="false">🤝 Split it</button></div>
+<div class="waysbox" id="waysbox" hidden>between <button type="button" class="step" id="waysdn" aria-label="Fewer people">−</button><b id="ways">9</b><button type="button" class="step" id="waysup" aria-label="More people">+</button> people</div>
+<p class="paysum" id="paysum"></p>
+</div>
 <ul class="people" id="people"></ul>
 <button class="clear" id="clear" hidden>Clear the lot for next time</button>
 </section>
@@ -387,17 +411,41 @@ function summary() {
 }
 const stamp = () => new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
+// ---------- money ----------
+let PRICES;
+function priceOf(name) {
+  if (!PRICES) { PRICES = new Map(); for (const [, , ds] of MENU) for (const d of ds) { PRICES.set(d[0].toLowerCase(), +d[2]); PRICES.set("~" + sNorm(d[0]), +d[2]); } }
+  const n = String(name).toLowerCase().trim();
+  return PRICES.get(n) ?? PRICES.get("~" + sNorm(n)) ?? null;
+}
+const gbp = n => "£" + n.toFixed(2);
+function spend(items) { let t = 0, un = 0; for (const it of items || []) { const p = priceOf(it.item); if (p == null) un++; else t += p; } return { t, un }; }
+let split = localStorage.getItem("dinner-order-split") === "even";
+let ways = Math.max(1, +localStorage.getItem("dinner-order-ways") || 9);
+const share = t => Math.ceil((t * 100) / ways) / 100;
+const unNote = un => un ? ` + ${un} not priced` : "";
+
 function render() {
   const s = summary(), total = s.reduce((a, x) => a + x.n, 0);
+  const all = spend(orders.flatMap(o => o.items || []));
   $("receipt").innerHTML = s.length
     ? `<div class="rhead"><b>4 SEASONS ORDER</b><span>${esc(stamp())}</span></div>` +
       s.map(x => `<div class="rl"><b>${x.n}x</b><span>${esc(x.label)}</span>${x.notes.length ? `<span class="n">(${esc(x.notes.join("; "))})</span>` : ""}</div>`).join("") +
-      `<div class="rfoot"><span>${total} DISH${total > 1 ? "ES" : ""}</span><span>${orders.length} HUNGRY ${orders.length > 1 ? "PEOPLE" : "PERSON"}</span></div><div class="rthanks">Merry Christmas x</div>`
+      `<div class="rfoot"><span>${total} DISH${total > 1 ? "ES" : ""}</span><span>${orders.length} HUNGRY ${orders.length > 1 ? "PEOPLE" : "PERSON"}</span></div>` +
+      `<div class="rtotal"><span>TOTAL</span><b>${gbp(all.t)}</b></div>` +
+      (all.un ? `<div class="rsmall">+ ${all.un} dish${all.un > 1 ? "es" : ""} not on the menu list, not counted</div>` : "") +
+      (split ? `<div class="rsplit"><span>Split ${ways} ways</span><b>${gbp(share(all.t))} each</b></div>` : "") +
+      `<div class="rthanks">Merry Christmas x</div>`
     : `<p class="empty">Nothing on it yet. It fills itself in as people order.</p>`;
 
   $("pc").textContent = orders.length ? `(${orders.length})` : "";
+  $("mode-item").setAttribute("aria-pressed", !split); $("mode-even").setAttribute("aria-pressed", split);
+  $("waysbox").hidden = !split; $("ways").textContent = ways;
+  $("paysum").innerHTML = !orders.length ? "" : split
+    ? `<b>${gbp(share(all.t))}</b> each <span>(${gbp(all.t)} ÷ ${ways}${unNote(all.un)})</span>`
+    : `<b>${gbp(all.t)}</b> altogether${all.un ? ` <span>(${unNote(all.un).slice(3)})</span>` : ""}`;
   $("people").innerHTML = orders.length
-    ? orders.map((o, i) => `<li><span class="av" style="background:${["#a4282f", "#25503e", "#c99a3e", "#7a4a2a"][i % 4]}">${esc(o.name.trim().charAt(0).toUpperCase())}</span><span class="who">${esc(o.name)}</span><span class="what">${esc((o.items || []).map(i => i.item + (i.note ? ` (${i.note})` : "")).join(" · "))}</span><span class="acts"><button class="mini" data-edit="${esc(o.id)}">Edit</button><button class="mini x" data-del="${esc(o.id)}" aria-label="Remove ${esc(o.name)}'s order">✕</button></span></li>`).join("")
+    ? orders.map((o, i) => { const m = spend(o.items); return `<li><span class="av" style="background:${["#a4282f", "#25503e", "#c99a3e", "#7a4a2a"][i % 4]}">${esc(o.name.trim().charAt(0).toUpperCase())}</span><span class="who">${esc(o.name)}<span class="owe${split ? " even" : ""}">${split ? gbp(share(all.t)) : gbp(m.t) + (m.un ? "*" : "")}</span></span>`; }).map((head, i) => { const o = orders[i]; return head + `<span class="what">${esc((o.items || []).map(i => i.item + (i.note ? ` (${i.note})` : "")).join(" · "))}</span><span class="acts"><button class="mini" data-edit="${esc(o.id)}">Edit</button><button class="mini x" data-del="${esc(o.id)}" aria-label="Remove ${esc(o.name)}'s order">✕</button></span></li>`; }).join("")
     : `<li class="solo"><span class="empty" style="display:block;padding:6px 0">Nobody yet. Go on, be first.</span></li>`;
   $("clear").hidden = !orders.length;
   $("merge").setAttribute("aria-pressed", merge);
@@ -409,10 +457,15 @@ async function load() {
   catch (err) { $("msg").className = "msg bad"; $("msg").textContent = err.message; }
 }
 
+$("mode-item").onclick = () => { split = false; localStorage.setItem("dinner-order-split", "item"); render(); };
+$("mode-even").onclick = () => { split = true; localStorage.setItem("dinner-order-split", "even"); render(); };
+const setWays = n => { ways = Math.min(50, Math.max(1, n)); localStorage.setItem("dinner-order-ways", ways); render(); };
+$("waysdn").onclick = () => setWays(ways - 1);
+$("waysup").onclick = () => setWays(ways + 1);
 $("merge").onclick = () => { merge = !merge; localStorage.setItem("dinner-order-merge", merge ? "1" : "0"); render(); };
 $("copy").onclick = async () => {
   const s = summary(); if (!s.length) return;
-  const text = ["4 Seasons order · " + stamp(), "", ...s.map(x => `${x.n}x ${x.label}` + (x.notes.length ? `\n    (${x.notes.join("; ")})` : "")), "", `${s.reduce((a, x) => a + x.n, 0)} items · ${orders.length} people`].join("\n");
+  const text = ["4 Seasons order · " + stamp(), "", ...s.map(x => `${x.n}x ${x.label}` + (x.notes.length ? `\n    (${x.notes.join("; ")})` : "")), "", `${s.reduce((a, x) => a + x.n, 0)} items · ${orders.length} people`, ...(() => { const a = spend(orders.flatMap(o => o.items || [])); return [`Total: ${gbp(a.t)}${unNote(a.un)}`, ...(split ? [`Split ${ways} ways: ${gbp(share(a.t))} each`] : [])]; })()].join("\n");
   try { await navigator.clipboard.writeText(text); $("copyt").textContent = "Copied ✓"; }
   catch { prompt("Copy this:", text); }
   setTimeout(() => ($("copyt").textContent = "Copy"), 2000);
